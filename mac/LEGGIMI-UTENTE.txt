@@ -1,0 +1,32 @@
+PULIMAC — GUIDA RAPIDA
+======================
+
+GRAZIE PER AVER SCELTO PULIMAC
+
+INSTALLAZIONE
+1. Apri PuliMac-mac.zip con un doppio clic.
+2. Troverai PuliMac.app e questa guida. Trascina PuliMac.app nella cartella Applicazioni.
+3. Apri Applicazioni e prova ad avviare PuliMac.
+4. Se macOS mostra l'avviso che non può verificare lo sviluppatore, premi Fine.
+5. Apri Impostazioni di Sistema > Privacy e Sicurezza.
+6. Nella sezione Sicurezza, premi Apri comunque accanto a PuliMac.
+7. Conferma con password o Touch ID e scegli Apri.
+   Questa autorizzazione è richiesta una sola volta.
+
+ACCESSO COMPLETO AL DISCO (FACOLTATIVO)
+Per consentire anche le operazioni sulle aree protette:
+Impostazioni di Sistema > Privacy e Sicurezza > Accesso completo al disco.
+Abilita PuliMac. Concedi solo i permessi che desideri.
+
+COSA SAPERE
+- PuliMac è un'app nativa per macOS 13 o successivo, Apple Silicon e Intel.
+- Il pacchetto è firmato ad hoc, ma non è notarizzato da Apple: per questo macOS mostra l'avviso al primo avvio.
+- Non disattivare Gatekeeper e non eseguire comandi nel Terminale.
+- Le analisi sono di sola lettura; ogni pulizia richiede la tua conferma.
+- I tuoi file e le tue impostazioni restano sul Mac.
+
+AGGIORNAMENTO
+Scarica la versione più recente da tornil.it, chiudi PuliMac e sostituisci l'app nella cartella Applicazioni. Le impostazioni personali restano sul computer.
+
+ASSISTENZA
+Visita la pagina PuliMac e PuliPC su tornil.it per la guida aggiornata.

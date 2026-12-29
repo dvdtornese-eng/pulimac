@@ -1,0 +1,196 @@
+# Compila PuliMac (Mac) e PuliPC (Windows), mette i due ZIP in sito/scarica/ con le impronte SHA-256,
+# salva su main e avvia «Pubblica su Aruba» (i salvataggi fatti da Actions non lo avviano da soli).
+name: Compila PuliMac e PuliPC
+
+# Il repository è pubblico: anche i minuti macOS sono gratuiti, quindi si compila a ogni modifica dei sorgenti.
+on:
+  push:
+    branches: [main]
+    paths: ['mac/**', 'windows/**', '.github/workflows/compila.yml']
+  workflow_dispatch: {}
+
+concurrency:
+  group: compila-pulimac
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # salvare gli ZIP compilati nel repository
+  actions: write    # avviare il workflow di pubblicazione
+
+jobs:
+  mac:
+    name: PuliMac (macOS)
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mac
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Compila per Apple Silicon e Intel
+        run: |
+          set -euo pipefail
+          xcrun swiftc --version
+          mkdir -p build
+          for ARCH in arm64 x86_64; do
+            echo "::group::swiftc $ARCH"
+            xcrun swiftc -O -swift-version 5 -parse-as-library \
+              -target "${ARCH}-apple-macos13.0" \
+              -o "build/PuliMac-$ARCH" Sorgente/*.swift
+            echo "::endgroup::"
+          done
+          lipo -create -output build/PuliMac build/PuliMac-arm64 build/PuliMac-x86_64
+          lipo -info build/PuliMac
+
+      - name: Crea PuliMac.app, firma ad hoc e comprimi
+        run: |
+          set -euo pipefail
+          APP=build/PuliMac.app
+          rm -rf "$APP"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp build/PuliMac "$APP/Contents/MacOS/PuliMac"
+          cp Risorse/Info.plist "$APP/Contents/Info.plist"
+          cp Risorse/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+          printf 'APPL????' > "$APP/Contents/PkgInfo"
+          codesign --force --sign - --timestamp=none "$APP"
+          codesign --verify --strict --verbose=2 "$APP"
+          mkdir -p "$GITHUB_WORKSPACE/uscita"
+          cp LEGGIMI-UTENTE.txt "$GITHUB_WORKSPACE/uscita/LEGGIMI.txt"
+          cp LEGGIMI.html "$GITHUB_WORKSPACE/uscita/LEGGIMI.html"
+          (cd build && ditto -c -k --sequesterRsrc --keepParent PuliMac.app "$GITHUB_WORKSPACE/uscita/PuliMac-mac.zip")
+          (cd "$GITHUB_WORKSPACE/uscita" && zip -q PuliMac-mac.zip LEGGIMI.txt LEGGIMI.html)
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Risorse/Info.plist > "$GITHUB_WORKSPACE/uscita/versione-mac.txt"
+          ls -la "$GITHUB_WORKSPACE/uscita"
+
+      - name: Prova di avvio (l'app deve restare aperta qualche secondo)
+        run: |
+          set -uo pipefail
+          ./build/PuliMac.app/Contents/MacOS/PuliMac > /tmp/pulimac-avvio.log 2>&1 &
+          PID=$!
+          sleep 8
+          if kill -0 "$PID" 2>/dev/null; then
+            echo "PuliMac è partita correttamente"; kill "$PID" || true
+          else
+            echo "::warning::PuliMac si è chiusa subito all'avvio"; cat /tmp/pulimac-avvio.log || true
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pulimac-mac
+          path: uscita/
+          retention-days: 7
+
+  windows:
+    name: PuliPC (Windows)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Prepara .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Compila PuliPC.exe
+        run: dotnet build PuliPC.csproj -c Release -o build
+
+      - name: Comprimi
+        run: |
+          set -euo pipefail
+          mkdir -p pacchetto "$GITHUB_WORKSPACE/uscita"
+          cp build/PuliPC.exe pacchetto/
+          [ -f build/PuliPC.exe.config ] && cp build/PuliPC.exe.config pacchetto/
+          cp LEGGIMI-UTENTE.txt pacchetto/LEGGIMI.txt
+          cp LEGGIMI.html pacchetto/LEGGIMI.html
+          # data fissa dentro lo ZIP: stessi sorgenti → stesso file
+          find pacchetto -exec touch -d '2026-01-01 00:00:00' {} +
+          (cd pacchetto && zip -X -9 -r "$GITHUB_WORKSPACE/uscita/PuliPC-windows.zip" .)
+          grep -o '<Version>[^<]*' PuliPC.csproj | sed 's/<Version>//' > "$GITHUB_WORKSPACE/uscita/versione-windows.txt"
+          ls -la "$GITHUB_WORKSPACE/uscita"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pulipc-windows
+          path: uscita/
+          retention-days: 7
+
+  pubblica:
+    name: Metti i file nella pagina di download
+    needs: [mac, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: compilati
+          merge-multiple: true
+
+      - name: Copia gli ZIP e scrivi versione.json
+        run: |
+          set -euo pipefail
+          DEST=sito/scarica
+          mkdir -p "$DEST"
+          cp compilati/PuliMac-mac.zip compilati/PuliPC-windows.zip "$DEST/"
+          cp mac/LEGGIMI.html "$DEST/LEGGIMI-PuliMac.html"
+          cp windows/LEGGIMI.html "$DEST/LEGGIMI-PuliPC.html"
+          python3 - <<'PY'
+          import hashlib, json, os, datetime
+          dest = 'sito/scarica'
+          def voce(nome, versione_file):
+              p = os.path.join(dest, nome)
+              with open(p, 'rb') as f:
+                  dati = f.read()
+              with open(os.path.join('compilati', versione_file)) as f:
+                  versione = f.read().strip()
+              return {'file': nome, 'versione': versione, 'byte': len(dati),
+                      'sha256': hashlib.sha256(dati).hexdigest()}
+          info = {
+              'compilata': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              'commit': os.environ.get('GITHUB_SHA', '')[:7],
+              'mac': voce('PuliMac-mac.zip', 'versione-mac.txt'),
+              'windows': voce('PuliPC-windows.zip', 'versione-windows.txt'),
+          }
+          with open(os.path.join(dest, 'versione.json'), 'w') as f:
+              json.dump(info, f, indent=2)
+              f.write('\n')
+          print(json.dumps(info, indent=2))
+          PY
+
+      - name: Salva su main
+        id: salva
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sito/scarica
+          if git diff --cached --quiet; then
+            echo "Nessuna novità da salvare"; echo "cambiato=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git commit -m "PuliMac e PuliPC: nuova compilazione (${GITHUB_SHA::7})"
+          # altre conversazioni possono aver salvato nel frattempo: riallineo e riprovo
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "cambiato=si" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep $((i * 5))
+          done
+          echo "::error::Non riesco a salvare su main"; exit 1
+
+      - name: Avvia la pubblicazione su Aruba
+        if: steps.salva.outputs.cambiato == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pubblica.yml --ref main --repo "$GITHUB_REPOSITORY"

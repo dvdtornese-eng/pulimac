@@ -1,0 +1,30 @@
+PULIPC — GUIDA RAPIDA
+=====================
+
+GRAZIE PER AVER SCELTO PULIPC
+
+AVVIO
+1. Apri PuliPC-windows.zip: tasto destro > Estrai tutto.
+2. Troverai PuliPC.exe e questa guida. Puoi lasciare PuliPC.exe nella cartella estratta o spostarlo dove preferisci.
+3. Fai doppio clic su PuliPC.exe.
+
+AVVISO DI WINDOWS
+Windows può mostrare "Windows ha protetto il PC" perché il programma non è firmato con un certificato Authenticode.
+Se hai scaricato il file dalla pagina ufficiale di Tornil e vuoi proseguire, seleziona Ulteriori informazioni e poi Esegui comunque.
+Non procedere se il file proviene da una fonte diversa o se l'impronta SHA-256 non corrisponde a quella pubblicata.
+
+PERMESSI AMMINISTRATORE
+Per le operazioni di sistema (Windows Update, cartelle temporanee di Windows e BitLocker), apri Impostazioni > Permessi nell'app e usa Riavvia come amministratore. Le altre funzioni non richiedono questo passaggio.
+
+COSA SAPERE
+- Compatibile con Windows 10 e Windows 11.
+- Non richiede un programma di installazione: PuliPC è portatile.
+- Le analisi sono di sola lettura; ogni pulizia richiede la tua conferma.
+- I tuoi file e le tue impostazioni restano sul computer.
+
+AGGIORNAMENTO E RIMOZIONE
+Per aggiornare, scarica la versione più recente da tornil.it e sostituisci PuliPC.exe.
+Per rimuoverlo, elimina PuliPC.exe e, se vuoi, la cartella %AppData%\PuliPC.
+
+ASSISTENZA
+Visita la pagina PuliMac e PuliPC su tornil.it per la guida aggiornata.

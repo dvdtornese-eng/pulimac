@@ -1,0 +1,56 @@
+PuliMac 2.0 — suite di pulizia e manutenzione gratuita e modificabile per il Mac
+================================================================================
+
+COME SI INSTALLA / AGGIORNA
+  Fai doppio clic su "Crea PuliMac". Si apre il Terminale, costruisce l'app
+  e la apre. La trovi poi con Spotlight (Cmd+Spazio, scrivi PuliMac) o nella
+  cartella Applicazioni della tua cartella utente. Trascinala nel Dock se vuoi.
+
+COSA C'È DENTRO
+  Panoramica    Scansione intelligente (tutto con un clic) · Monitor (CPU,
+                memoria, disco, batteria, programmi pesanti) + icona nella
+                barra dei menu
+  Pulizia       Spazzatura di sistema · Privacy (browser e sistema) · Cestino
+  Protezione    Controllo sicurezza (Gatekeeper, SIP, FileVault, firewall,
+                aggiornamenti, condivisioni, programmi in background sospetti)
+  Velocità      Avvio e background (interruttori) · Manutenzione
+  Applicazioni  Disinstalla app (anche "Ripristina app") · Avanzi di app ·
+                Aggiornamenti (app, App Store, macOS, Homebrew) · Estensioni
+  File          Esplora spazio · File grandi · Download vecchi · Duplicati
+  Personalizza  Impostazioni (lista di esclusione) · Regole e codice
+
+SICUREZZA
+  • Cache e log vengono eliminati (le app li ricreano); tutti i TUOI file,
+    le app e gli elementi danneggiati vanno nel Cestino (recuperabili).
+  • Le operazioni di sistema chiedono la password di amministratore.
+  • La lista di esclusione nelle Impostazioni viene sempre rispettata.
+  • Registro di tutto in ~/Library/Logs/PuliMac.log
+
+COME SI MODIFICA
+  1) Senza programmare: le categorie della Spazzatura di sistema sono in
+     ~/Library/Application Support/PuliMac/regole.json
+     (nell'app: Regole e codice › Apri regole.json, poi Ricarica).
+
+  2) Il programma: il codice Swift è nella cartella "Sorgente", un file per modulo:
+       PuliMacApp.swift     finestra, barra laterale, barra dei menu
+       Motore.swift         stato principale e Scansione intelligente
+       Pulitore.swift       operazioni sui file e limiti di sicurezza
+       Regole.swift         regole predefinite di pulizia
+       Viste.swift          pezzi grafici comuni, Spazzatura, File grandi,
+                            Download, Cestino, Regole, Impostazioni
+       Dashboard.swift      Scansione intelligente
+       Sistema.swift        Monitor e barra dei menu
+       Protezione.swift     Controllo sicurezza
+       Avvio.swift          Avvio e background
+       Manutenzione.swift   Manutenzione
+       Privacy.swift        Privacy
+       Applicazioni.swift   Disinstalla app e Avanzi
+       Aggiornamenti.swift  Aggiornamenti
+       Estensioni.swift     Estensioni e plug-in
+       SpazioDisco.swift    Esplora spazio
+       Duplicati.swift      Duplicati
+     Dopo una modifica fai di nuovo doppio clic su "Crea PuliMac".
+     Se qualcosa non compila, la finestra mostra gli errori (anche in
+     build.log) e aspetta: appena correggi e salvi, riprova da sola.
+
+  Risorse/AppIcon.icns è l'icona; Risorse/Info.plist nome e permessi.

@@ -1,0 +1,36 @@
+PuliPC 2.0 — pulizia, protezione e manutenzione gratuite per Windows 10 e 11
+============================================================================
+
+COME SI USA
+  Non serve installare nulla: metti PuliPC.exe dove vuoi (per esempio in
+  Documenti) e aprilo con un doppio clic.
+
+  La prima volta Windows può mostrare "Windows ha protetto il PC": PuliPC non
+  è firmato con un certificato a pagamento. Premi "Ulteriori informazioni" e
+  poi "Esegui comunque". Lo chiede solo la prima volta.
+
+  Per le pulizie di sistema (Windows Update, Temp di Windows, BitLocker) apri
+  Impostazioni › Permessi e premi "Riavvia come amministratore".
+
+COSA C'È DENTRO
+  Panoramica    Scansione intelligente · Monitor (CPU, memoria, disco, batteria)
+  Pulizia       Spazzatura di sistema · Privacy dei browser · Cestino
+  Protezione    Controllo sicurezza (antivirus, firewall, UAC, SmartScreen,
+                Secure Boot, BitLocker, aggiornamenti, accesso remoto)
+  Velocità      Avvio automatico (interruttori) · Manutenzione (DNS, SFC,
+                DISM, controllo disco, Pulizia disco)
+  Applicazioni  Disinstalla programmi con ricerca degli avanzi · Aggiornamenti
+                (winget, Windows Update, Microsoft Store)
+  File          Esplora spazio · File grandi · Download vecchi · Duplicati
+
+SICUREZZA
+  • Prima analizza (sola lettura), poi chiede conferma.
+  • Elimina definitivamente solo cache e file temporanei che Windows e le app
+    ricreano da soli; i TUOI file vanno nel Cestino e si possono recuperare.
+  • La lista di esclusione (Impostazioni) viene sempre rispettata.
+  • Non raccoglie e non invia dati: nessun account, nessuna statistica,
+    nessuna pubblicità.
+  • Registro di ogni operazione: %AppData%\PuliPC\PuliPC.log
+
+COME SI TOGLIE
+  Elimina PuliPC.exe e, se vuoi, la cartella %AppData%\PuliPC.
