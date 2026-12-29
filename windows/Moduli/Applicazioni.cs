@@ -64,6 +64,13 @@ namespace PuliPC
         {
             if (_elenco.SelectedItems.Count == 0) { _barra.Stato.Text = "Scegli prima un programma dall'elenco."; return; }
             var p = (Programma)_elenco.SelectedItems[0].Tag;
+            if (Programmi.SoloDaImpostazioni(p))
+            {
+                if (MessageBox.Show(FindForm(), "\"" + p.Nome + "\" è installato solo per il tuo utente. Per sicurezza non lo disinstallo mentre PuliPC è aperto come amministratore.\n\n"
+                                    + "Apro le Impostazioni di Windows, da dove puoi toglierlo?", "PuliPC", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.OK)
+                    Sistema.Apri("ms-settings:appsfeatures");
+                return;
+            }
             if (MessageBox.Show(FindForm(), "Disinstallo \"" + p.Nome + "\"?\n\nSi apre il programma di disinstallazione di " + (p.Editore ?? "chi l'ha creato")
                                 + ": segui le sue istruzioni. Alla fine cerco i file rimasti.", "PuliPC", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
             _disinstalla.Enabled = false;

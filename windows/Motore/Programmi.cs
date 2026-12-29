@@ -76,9 +76,16 @@ namespace PuliPC
             return r.Values.OrderBy(p => p.Nome, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
+        /// <summary>
+        /// Il comando di un programma installato solo per l'utente sta in una parte del registro che qualunque programma può
+        /// riscrivere: con PuliPC aperto come amministratore non si esegue, altrimenti girerebbe con gli stessi permessi.
+        /// </summary>
+        public static bool SoloDaImpostazioni(Programma p) => p.PerUtente && Sistema.Amministratore;
+
         /// <summary>Avvia il programma di disinstallazione del programma (Windows può chiedere conferma).</summary>
         public static bool AvviaDisinstallazione(Programma p)
         {
+            if (SoloDaImpostazioni(p)) return false;
             var c = Environment.ExpandEnvironmentVariables(p.Disinstalla.Trim());
             string file, argomenti;
             if (c.IndexOf("msiexec", StringComparison.OrdinalIgnoreCase) >= 0)
