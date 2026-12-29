@@ -1,16 +1,16 @@
 {
-  "compilata": "2026-12-21T23:46:21Z",
-  "commit": "a7620bc",
+  "compilata": "2026-12-29T14:35:10Z",
+  "commit": "739bad4",
   "mac": {
     "file": "PuliMac-mac.zip",
     "versione": "2.0",
     "byte": 2100660,
-    "sha256": "da6d33cb7df6e5d25862a69f7ac3aaaae6068cc008522b2782029cc4a994e47b"
+    "sha256": "8850b2f796c74d041a97860ad4171b0db1f38eedd50ba48cbfdc78b4ac8a0e3d"
   },
   "windows": {
     "file": "PuliPC-windows.zip",
     "versione": "2.0.0",
-    "byte": 140351,
-    "sha256": "8addde87ce8eb3ecd721a5ada9dfab7c1dc24d7e30e3279e621ffbd5194b419a"
+    "byte": 140356,
+    "sha256": "e34ae22c2ab02d7ea7bbd1ff66bf12c391d94b28c9881868e1a3eade346f8290"
   }
 }
