@@ -208,7 +208,7 @@
         <h2 id="titolo-regole">Pulisce a fondo, senza fare danni</h2>
         <ol class="elenco-regole">
           <li><span class="numero">1</span><div><h3>Prima guarda, poi chiede</h3><p>Ogni analisi è di sola lettura. Niente sparisce finché non premi tu «Pulisci».</p></div></li>
-          <li><span class="numero">2</span><div><h3>I tuoi file vanno nel Cestino</h3><p>Documenti, app e download finiscono nel Cestino e si recuperano. Si elimina per sempre solo ciò che il sistema ricrea da solo: cache e file temporanei.</p></div></li>
+          <li><span class="numero">2</span><div><h3>I tuoi file vanno nel Cestino</h3><p>Documenti, app e download finiscono nel Cestino e si recuperano. Si elimina per sempre solo ciò che confermi tra cache, file temporanei, registri, copie locali di Time Machine e tracce dei browser (cronologia, cookie, sessioni).</p></div></li>
           <li><span class="numero">3</span><div><h3>Zone protette</h3><p>Le cartelle di sistema e quelle principali (Documenti, Scrivania…) non si possono spostare. E la tua lista di esclusione viene sempre rispettata.</p></div></li>
           <li><span class="numero">4</span><div><h3>Tutto annotato</h3><p>Ogni operazione finisce in un registro che puoi aprire quando vuoi.</p></div></li>
           <li><span class="numero">5</span><div><h3>Resta sul tuo computer</h3><p>Nessun account, nessuna statistica, nessuna pubblicità. Va su internet solo quando controlli gli aggiornamenti delle app.</p></div></li>
@@ -300,7 +300,8 @@
         </details>
         <details>
           <summary>Posso perdere dei file?</summary>
-          <p>I tuoi file non vengono mai cancellati direttamente: vanno nel Cestino e si recuperano finché non lo svuoti. Vengono eliminate in modo definitivo solo cache e file temporanei, che il sistema e le app ricreano quando servono. Prima di ogni pulizia vedi l'elenco di cosa verrà tolto.</p>
+          <p>Documenti, app e download vanno nel Cestino e si recuperano finché non lo svuoti. Su Windows, però, un file su una chiavetta o troppo grande per il Cestino può essere eliminato subito.</p>
+          <p>Si eliminano in modo definitivo cache, file temporanei e registri, che il sistema e le app ricreano quando servono. Non tornano invece, se scegli di toglierli, cronologia, cookie e sessioni dei browser, elenchi dei documenti recenti e copie locali di Time Machine. Prima di ogni pulizia vedi l'elenco di cosa verrà tolto.</p>
         </details>
         <details>
           <summary>Perché il Mac o Windows mostrano un avviso?</summary>
@@ -320,7 +321,7 @@
         </details>
         <details>
           <summary>Come si tolgono?</summary>
-          <p><b>Mac:</b> trascina PuliMac dalla cartella Applicazioni al Cestino; se vuoi, elimina anche <code>~/Library/Application Support/PuliMac</code> e <code>~/Library/Logs/PuliMac.log</code>.<br><b>Windows:</b> elimina PuliPC.exe e, se vuoi, la cartella <code>%AppData%\PuliPC</code>.</p>
+          <p><b>Mac:</b> trascina PuliMac dalla cartella Applicazioni al Cestino; se vuoi, elimina anche <code>~/Library/Application Support/PuliMac</code>, <code>~/Library/Logs/PuliMac.log</code> e le preferenze in <code>~/Library/Preferences/it.tornil.pulimac.plist</code>.<br><b>Windows:</b> elimina PuliPC.exe e, se vuoi, la cartella <code>%AppData%\PuliPC</code>.</p>
         </details>
       </div>
     </section>
